@@ -92,6 +92,6 @@
   "checkedAt": "2026-11-25",
   "oemBase": "4427ae7fbc58e422a8f55593c6ed918504e62bec",
   "paopaoAndroidBase": "1bd1c54828ff80060bf00891b12a2e7a891f95c8",
-  "runtimeVersion": "1.14",
+  "runtimeVersion": "1.15",
   "nativeMavenVersion": "1.1"
 }

@@ -219,3 +219,7 @@ SDK `1.0.0.20261011` / runtime `app:1.11` 已按 macOS staging 流程发布，65
 ## 20261125 Android 输入法发布
 
 独立 `paopaoOEM` 仓库是本轮 OEM 源码。官网 SDK `1.0.0.20261125`、Fcitx `app:1.14`、25 个 Maven AAR、集成说明 PDF、AI 一键安装 Markdown、演示 APK 和 SDK ZIP 已同版发布。ECS 切换前后 655 项文件及 95 项公网下载回读通过。离线输入实测、签名兼容性、产物哈希和回退路径见 [本轮记录](23-20261125-Android输入法同步.md)。
+
+## 20261127 九宫格单键回显发布
+
+OEM 官网更新至 `1.0.0.20261127` 和输入法运行时 `app:1.15`。交付 ZIP 随附客户 AI IDE Markdown，同时发布到 `/oem/downloads/oem-t9-single-key-fix.md`。目录切换、旧坐标保留、96 项 HTTPS 文件校验及独立宿主复建见[发布记录](24-20261127-九宫格单键回显.md)。

@@ -30,6 +30,7 @@ import org.fcitx.fcitx5.android.core.CapabilityFlag
 import org.fcitx.fcitx5.android.core.CapabilityFlags
 import org.fcitx.fcitx5.android.core.FcitxEvent.CandidateListEvent
 import org.fcitx.fcitx5.android.core.FcitxEvent.InputPanelEvent
+import org.fcitx.fcitx5.android.core.FormattedText
 import org.fcitx.fcitx5.android.data.prefs.AppPrefs
 import org.fcitx.fcitx5.android.data.theme.ThemeManager
 import org.fcitx.fcitx5.android.input.bar.ExpandButtonStateMachine.State.ClickToAttachWindow
@@ -66,6 +67,7 @@ import org.fcitx.fcitx5.android.input.picker.PickerWindow
 import org.fcitx.fcitx5.android.input.popup.PopupComponent
 import org.fcitx.fcitx5.android.input.status.StatusAreaHostBridge
 import org.fcitx.fcitx5.android.input.status.StatusAreaWindow
+import org.fcitx.fcitx5.android.input.t9.T9CandidateText
 import org.fcitx.fcitx5.android.input.wm.InputWindow
 import org.fcitx.fcitx5.android.input.wm.InputWindowManager
 import org.fcitx.fcitx5.android.utils.AppUtil
@@ -283,7 +285,11 @@ class KawaiiBarComponent : UniqueViewComponent<KawaiiBarComponent, FrameLayout>(
         }
     }
 
-    val candidateReading: String get() = candidateUi.preeditTextView.text.toString()
+    // The expanded handwriting panel uses the engine reading to consume a segment.
+    var candidateReading: String = ""
+        private set
+    private var clientPreeditDigit: Char? = null
+    private var enginePreeditDigit: Char? = null
 
     // Retain the skin's composition label above the expanded list.
     val expandedHeaderHeightPx: Int
@@ -436,6 +442,8 @@ class KawaiiBarComponent : UniqueViewComponent<KawaiiBarComponent, FrameLayout>(
     }
 
     override fun onStartInput(info: EditorInfo, capFlags: CapabilityFlags) {
+        clientPreeditDigit = null
+        enginePreeditDigit = null
         handwritingOwner?.let(::clearHandwritingCandidates)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             idleUi.privateMode(info.imeOptions.hasFlag(EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING))
@@ -461,22 +469,28 @@ class KawaiiBarComponent : UniqueViewComponent<KawaiiBarComponent, FrameLayout>(
         barStateMachine.push(PreeditUpdated, PreeditEmpty to empty)
     }
 
+    override fun onClientPreeditUpdate(data: FormattedText) {
+        clientPreeditDigit = data.strings.singleOrNull()?.singleOrNull()
+    }
+
     override fun onInputPanelUpdate(data: InputPanelEvent.Data) {
-        if (!service.isT9KeyboardChineseMode()) {
-            val preeditStr = data.preedit.toString()
-            candidateUi.updatePreedit(preeditStr)
+        if (service.isT9KeyboardChineseMode()) {
+            // The native frontend sends preedit before its candidate list.
+            enginePreeditDigit = if (data.preedit.isEmpty()) clientPreeditDigit
+            else data.preedit.strings.singleOrNull()?.singleOrNull()
+        } else {
+            candidateReading = data.preedit.toString()
+            candidateUi.updatePreedit(candidateReading)
         }
     }
 
     override fun onCandidateUpdate(data: CandidateListEvent.Data) {
         if (data.candidates.isNotEmpty()) service.hostClipboard.dismiss()
         barStateMachine.push(CandidatesUpdated, CandidateEmpty to data.candidates.isEmpty())
-        
-        if (service.isT9KeyboardChineseMode() && data.candidates.isNotEmpty()) {
-            val firstRaw = data.candidates[0].textWithComment()
-            val match = Regex(" ([a-zA-Z ']+)$").find(firstRaw)
-            val pinyin = match?.groupValues?.get(1)?.replace(" ", "'") ?: ""
-            candidateUi.updatePreedit(pinyin)
+
+        if (service.isT9KeyboardChineseMode()) {
+            candidateReading = data.candidates.firstOrNull()?.let(T9CandidateText::reading).orEmpty()
+            candidateUi.updatePreedit(service.t9SingleKeyReading(enginePreeditDigit, candidateReading) ?: candidateReading)
         }
     }
 

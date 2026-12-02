@@ -9,7 +9,7 @@ if (demoProfile != 'full' && demoProfile != 'lite') {
 
 def demoApplicationId = (findProperty('demoApplicationId') ?: (demoProfile == 'lite' ? 'com.paopaoime.demo.lite' : 'com.enpaopaokeyboard.ai')).toString()
 def demoDisplayName = demoProfile == 'lite' ? '泡泡输入法演示(仅输入法)' : '泡泡企业输入法'
-def sdkVersion = findProperty('oemSdkVersion') ?: '1.0.0.20261125'
+def sdkVersion = findProperty('oemSdkVersion') ?: '1.0.0.20261127'
 def demoLocalProperties = new Properties()
 def demoLocalPropertiesFile = rootProject.file('local.properties')
 if (demoLocalPropertiesFile.exists()) {
@@ -27,7 +27,7 @@ android {
         applicationId demoApplicationId
         minSdk 26
         targetSdk 36
-        versionCode 202611250
+        versionCode 202611270
         versionName sdkVersion
         manifestPlaceholders['oemDemoAppKey'] = demoAppKey
         manifestPlaceholders['oemDemoCustomerId'] = demoCustomerId

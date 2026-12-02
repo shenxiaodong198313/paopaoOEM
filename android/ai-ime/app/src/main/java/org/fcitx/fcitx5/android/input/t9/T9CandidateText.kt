@@ -6,6 +6,9 @@ import org.fcitx.fcitx5.android.core.CandidateWord
 object T9CandidateText {
     private val trailingPinyin = Regex(" [a-zA-Z ']+$")
 
+    internal fun reading(candidate: CandidateWord): String =
+        trailingPinyin.find(candidate.textWithComment())?.value?.drop(1)?.replace(' ', '\'').orEmpty()
+
     fun clean(candidate: CandidateWord): CandidateWord = candidate.copy(
         text = candidate.text.replace(trailingPinyin, ""),
         comment = ""

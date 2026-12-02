@@ -44,18 +44,18 @@
 
 ### 对外主 SDK
 
-> 自 `1.0.0.20260816` 起采用统一版本号：`com.paopaoime.oem` 组下全部制品版本一致，版本唯一来源为 `OEM/android/gradle.properties` 的 `oemSdkVersion`，每次发布仅递增末位编号。当前构建基线：`1.0.0.20261125`；线上版本以发布验收记录为准。
+> 自 `1.0.0.20260816` 起采用统一版本号：`com.paopaoime.oem` 组下全部制品版本一致，版本唯一来源为 `OEM/android/gradle.properties` 的 `oemSdkVersion`，每次发布仅递增末位编号。当前构建基线：`1.0.0.20261127`；线上版本以发布验收记录为准。
 
-- `com.paopaoime.oem:oem-ime-sdk-core:1.0.0.20261125`（必选：注册表/门禁/授权桥）
-- `com.paopaoime.oem:oem-ime-host-bridge:1.0.0.20261125`（必选：输入法内核与资源）
-- `com.paopaoime.oem:oem-ime-sdk-ai:1.0.0.20261125`（AI 运行时）
+- `com.paopaoime.oem:oem-ime-sdk-core:1.0.0.20261127`（必选：注册表/门禁/授权桥）
+- `com.paopaoime.oem:oem-ime-host-bridge:1.0.0.20261127`（必选：输入法内核与资源）
+- `com.paopaoime.oem:oem-ime-sdk-ai:1.0.0.20261127`（AI 运行时）
 
 ### 对外可选功能模块（2026-08-04 新增）
 
-- `com.paopaoime.oem:oem-ime-sdk-ai-reply:1.0.0.20261125`（AI回复，依赖 core；自动化截屏可选）
-- `com.paopaoime.oem:oem-ime-sdk-material:1.0.0.20261125`（素材库，依赖 core + ai-reply）
-- `com.paopaoime.oem:oem-ime-sdk-automation:1.0.0.20261125`（Stellar 自动化，可选增强）
-- `com.paopaoime.oem:oem-ime-sdk-developer:1.0.0.20261125`（开发者工具，可选）
+- `com.paopaoime.oem:oem-ime-sdk-ai-reply:1.0.0.20261127`（AI回复，依赖 core；自动化截屏可选）
+- `com.paopaoime.oem:oem-ime-sdk-material:1.0.0.20261127`（素材库，依赖 core + ai-reply）
+- `com.paopaoime.oem:oem-ime-sdk-automation:1.0.0.20261127`（Stellar 自动化，可选增强）
+- `com.paopaoime.oem:oem-ime-sdk-developer:1.0.0.20261127`（开发者工具，可选）
 
 模块勾选口径见 `OEM/SDK/catalog/oem-sdk-catalog.json`，未集成自动化模块时 AI回复降级为手动截图并提示「当前未集成自动化模块」。功能默认策略：基础输入法必选；语音模块按需集成，集成后默认开启；其余功能默认关闭，企业按开通范围显式开启。
 
@@ -91,7 +91,7 @@
 - `说明：已移除历史本地大模型与 TTS 运行时；本版恢复独立 sherpa-onnx 离线 ASR 运行时，模型权重按需下载。`
 - `com.paopaoime.oem.internal:sherpa-onnx:1.13.8`
 - `com.paopaoime.oem.internal:paddleocr4android:1.0.0`
-- `org.fcitx.fcitx5.android:app:1.14`
+- `org.fcitx.fcitx5.android:app:1.15`
 - `org.fcitx.fcitx5.android.lib:{common,fcitx5,fcitx5-lua,libime,fcitx5-chinese-addons}:1.0`
 
 ### 如果本次交付包含自动化套餐，还要一起输出
@@ -176,8 +176,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Fcitx 发布失败，停止后续阶段' }
 强制规则：
 
 - 只要改动了 `OEM/android/ai-ime/app` 下任何运行时 UI、抽屉、`MaterialHubFavoriteController`、`AiCommunicatePanelController` 或 `InputView/FcitxInputMethodService`，必须同时发布 `:ai-ime:host-bridge:publishReleasePublicationToOemLocalRepository`
-- 只发布 `oem-ime-sdk-core / oem-ime-host-bridge` 不足以让 `OEM/company/android` 使用 `org.fcitx.fcitx5.android:app:1.14` 的最新实现
-- 发布完成后必须核对 `OEM/android/build/oem-sdk-repo/org/fcitx/fcitx5/android/app/1.13/app-1.13.aar` 的更新时间，再同步到独立宿主的 `local-sdk/repo`
+- 只发布 `oem-ime-sdk-core / oem-ime-host-bridge` 不足以让 `OEM/company/android` 使用 `org.fcitx.fcitx5.android:app:1.15` 的最新实现
+- 发布完成后必须核对 `OEM/android/build/oem-sdk-repo/org/fcitx/fcitx5/android/app/1.15/app-1.15.aar` 的更新时间，再同步到独立宿主的 `local-sdk/repo`
 - OEM 当前标准保留运行时为：`paddleocr4android / stellar-*`
 - `sherpa-onnx` 从本版恢复为必要内部依赖：固定官方 1.13.8 静态 ONNX Runtime AAR，第二阶段同时发布 `:sherpa-onnx:publishReleasePublicationToOemLocalRepository`；必须保留 JNI consumer rules，不打包语音模型权重
 - `mnn-master-core / model-downloader-wrapper / third_party/google-ai-edge` 不再属于 OEM 标准交付面
@@ -389,3 +389,7 @@ OEM/SDK/
 ## 20261125 Android 输入法发布
 
 本次发布使用公开 SDK 坐标 `1.0.0.20261125`、Fcitx 运行时 `app:1.14` 与内部组件 `1.1`。先构建 Fcitx 运行时与宿主桥，再分别用仅依赖 Maven 制品的精简和完整宿主构建 Release/R8。包内核对手写模型、音效及白霜摘要，启动宿主后实际执行一次离线手写推理，覆盖运行时 AAR 的 JNI 保留规则。正式发布状态和验证记录见 [Android 输入法同步](23-20261125-Android输入法同步.md)。
+
+## 20261127 九宫格单键回显修复
+
+公开 SDK 统一使用 `1.0.0.20261127`，输入法运行时使用 `app:1.15`，五个 Fcitx 原生模块继续使用 `1.1`。发布记录见[九宫格单键回显](24-20261127-九宫格单键回显.md)。

@@ -351,6 +351,11 @@ open class FcitxInputMethodService : LifecycleInputMethodService() {
     open fun isT9KeyboardChineseMode(): Boolean =
         useT9KeyboardLayout && currentT9Mode == T9InputMode.CHINESE
 
+    internal fun t9SingleKeyReading(engineDigit: Char?, candidateReading: String): String? =
+        if (t9ResolvedSegments.isEmpty()) {
+            T9PinyinUtils.singleKeyReading(t9CompositionTracker.getFullComposition(), engineDigit, candidateReading)
+        } else null
+
     open fun isT9EnglishMode(): Boolean =
         useT9KeyboardLayout && currentT9Mode == T9InputMode.ENGLISH
 

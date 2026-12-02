@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "sdkName": "Paopao OEM IME SDK",
-  "sdkVersion": "1.0.0.20261125",
-  "generatedAt": "2026-11-25T21:54:32+08:00",
+  "sdkVersion": "1.0.0.20261127",
+  "generatedAt": "2026-11-27T20:28:53+08:00",
   "requestedModules": [
     "all"
   ],
@@ -57,28 +57,28 @@
       "module": "core",
       "group": "com.paopaoime.oem",
       "artifact": "oem-ime-sdk-core",
-      "version": "1.0.0.20261125",
-      "file": "oem-ime-sdk-core-1.0.0.20261125.aar",
-      "md5": "c3078cb518b7a2a4555f6a52ba6128cd",
-      "sha256": "63607c42fa569edb3f8c62608d055fe8e029ec2870f702b4f59c50ee13fcfcc0"
+      "version": "1.0.0.20261127",
+      "file": "oem-ime-sdk-core-1.0.0.20261127.aar",
+      "md5": "da1d36e02d32efc148f6f1ba0761347f",
+      "sha256": "c884d7603b7923ed43d8836641b68893171e5ee853ec529449416df485103e2a"
     },
     {
       "module": "core",
       "group": "com.paopaoime.oem",
       "artifact": "oem-ime-host-bridge",
-      "version": "1.0.0.20261125",
-      "file": "oem-ime-host-bridge-1.0.0.20261125.aar",
-      "md5": "36685ee85e1b263c6485d38acb6d5a54",
-      "sha256": "92978995df9f5810ca74fe969f99c00ac4df730b636292fa69c810d6f1eae9a5"
+      "version": "1.0.0.20261127",
+      "file": "oem-ime-host-bridge-1.0.0.20261127.aar",
+      "md5": "2df023101f56b2d91a59beaffb21eee9",
+      "sha256": "4f52837b36e88460a19ff5606ac85fcf25834c5250e112085e4d40b2300f0fab"
     },
     {
       "module": "core",
       "group": "org.fcitx.fcitx5.android",
       "artifact": "app",
-      "version": "1.14",
-      "file": "app-1.14.aar",
-      "md5": "2f960c6c26e5c84c60108a5a7bc576e1",
-      "sha256": "6444e746b82248274001c0db0fb85d74f858e08d8b9014e0314173d9e1545ab4"
+      "version": "1.15",
+      "file": "app-1.15.aar",
+      "md5": "6040453180158ac89aefbacde05bb28d",
+      "sha256": "1901910bab0397f2d85c22b62b6587e9e5f2f76e3406438a96eae82f42930e1a"
     },
     {
       "module": "core",
@@ -129,8 +129,8 @@
       "module": "voice",
       "group": "com.paopaoime.oem",
       "artifact": "oem-ime-sdk-voice",
-      "version": "1.0.0.20261125",
-      "file": "oem-ime-sdk-voice-1.0.0.20261125.aar",
+      "version": "1.0.0.20261127",
+      "file": "oem-ime-sdk-voice-1.0.0.20261127.aar",
       "md5": "b78e38225017f91ed6d552a70c2f968a",
       "sha256": "35b708021fcd4261302c742fc2342a471bb8d34d1882d03b26cd1c8640a53256"
     },
@@ -147,8 +147,8 @@
       "module": "ai",
       "group": "com.paopaoime.oem",
       "artifact": "oem-ime-sdk-ai",
-      "version": "1.0.0.20261125",
-      "file": "oem-ime-sdk-ai-1.0.0.20261125.aar",
+      "version": "1.0.0.20261127",
+      "file": "oem-ime-sdk-ai-1.0.0.20261127.aar",
       "md5": "3085cf3980e705fa88d7448561ff9025",
       "sha256": "1330881c58e819a7dea355984a743c957be1ff9fe1bc4abbb57748f4d9f2cd58"
     },
@@ -156,8 +156,8 @@
       "module": "ai",
       "group": "com.paopaoime.oem",
       "artifact": "oem-ime-sdk-ai-reply",
-      "version": "1.0.0.20261125",
-      "file": "oem-ime-sdk-ai-reply-1.0.0.20261125.aar",
+      "version": "1.0.0.20261127",
+      "file": "oem-ime-sdk-ai-reply-1.0.0.20261127.aar",
       "md5": "919565a508463c650947ea2ad80499b2",
       "sha256": "01436e1555a582218640e1149068b2e2a51d7f05e996901f4ff3df67eadc402f"
     },
@@ -174,8 +174,8 @@
       "module": "material",
       "group": "com.paopaoime.oem",
       "artifact": "oem-ime-sdk-material",
-      "version": "1.0.0.20261125",
-      "file": "oem-ime-sdk-material-1.0.0.20261125.aar",
+      "version": "1.0.0.20261127",
+      "file": "oem-ime-sdk-material-1.0.0.20261127.aar",
       "md5": "6811a4476cdb87c7045ef395b45b76bf",
       "sha256": "5da5b01aeaf7f23ce3b412ae1519b80c0300321baa93256bf34420e68709ca23"
     },
@@ -183,8 +183,8 @@
       "module": "automation",
       "group": "com.paopaoime.oem",
       "artifact": "oem-ime-sdk-automation",
-      "version": "1.0.0.20261125",
-      "file": "oem-ime-sdk-automation-1.0.0.20261125.aar",
+      "version": "1.0.0.20261127",
+      "file": "oem-ime-sdk-automation-1.0.0.20261127.aar",
       "md5": "ebb89a0781fb32f3e2e340366e0f5153",
       "sha256": "ce8afb464e561934c18b5a4d518c45a6124deffa4797b42cc77de8f3764e13a6"
     },
@@ -264,8 +264,8 @@
       "module": "developer",
       "group": "com.paopaoime.oem",
       "artifact": "oem-ime-sdk-developer",
-      "version": "1.0.0.20261125",
-      "file": "oem-ime-sdk-developer-1.0.0.20261125.aar",
+      "version": "1.0.0.20261127",
+      "file": "oem-ime-sdk-developer-1.0.0.20261127.aar",
       "md5": "b1e9d52942bc68648d7f96717a4ab79b",
       "sha256": "0cb7706dcd21bd1a10642e8ae00d63dc52781d4baa7d1708ed2fd209cfc3c00c"
     }

@@ -11,6 +11,18 @@ object T9PinyinUtils {
     private fun digitToGroupChar(digit: Char): Char =
         if (digit in '2'..'9') digitToGroup[digit - '2'] else digit
 
+    internal fun singleKeyReading(rawComposition: String, engineDigit: Char?, candidateReading: String): String? {
+        val digit = rawComposition.singleOrNull()?.takeIf { it in '2'..'9' } ?: return null
+        val group = digitToGroupChar(digit)
+        if (digit == engineDigit) {
+            val initial = candidateReading.firstOrNull()?.lowercaseChar()
+            if (initial != null && initial in 'a'..'z' && pinyinMap[group.toString()]?.contains(initial) == true) {
+                return initial.toString()
+            }
+        }
+        return group.lowercase()
+    }
+
     private fun groupSequenceFromDigits(digits: String): String =
         digits.map { digitToGroupChar(it) }.joinToString("")
 
